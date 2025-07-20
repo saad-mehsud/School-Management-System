@@ -8,7 +8,7 @@ class Program
 {
     public static bool VerifyDate(string Date,out string newDate)
     {
-        CultureInfo enUS= new CultureInfo("en-US");
+        CultureInfo enUS = new CultureInfo("en-US");
 
         if (Date == null)
         {

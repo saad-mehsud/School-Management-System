@@ -12,3 +12,4 @@ D:\C#\School Management System\obj\Debug\net8.0\refint\School Management System.
 D:\C#\School Management System\obj\Debug\net8.0\School Management System.pdb
 D:\C#\School Management System\obj\Debug\net8.0\School Management System.genruntimeconfig.cache
 D:\C#\School Management System\obj\Debug\net8.0\ref\School Management System.dll
+D:\C#\School Management System\obj\Debug\net8.0\School Management System.sourcelink.json

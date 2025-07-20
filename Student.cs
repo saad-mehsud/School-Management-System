@@ -1,31 +1,22 @@
 using System;
 
-class Student
+class Student : Person
 {
-    private string _name;
-    private string _email;
-    private string _password;
-    private int _id;
-    private string _fatherName;
+
     private string _class;
-    private char _gender;
-    private string _birthDate;
     private string[] _subjects;
     private int _totalSubjects;
+    int count;
 
     public Student() :
-        this(null, null, null, null, null, null,null)
+        this(null, null)
     { }//End of Constructor
-    public Student(string name, string email, string password, int? id, string fatherName, string className,string dateOfBirth)
+    public Student(string className, int? tSubjects)
     {
-        this._name = name;
-        this._email = email;
-        this._password = password;
-        this._id = id ?? 0 ;
-        this._fatherName = fatherName;
         this._class = className;
-        this._birthDate = dateOfBirth;
-
+        this._totalSubjects = tSubjects ?? 0;
+        this._subjects = new string[_totalSubjects];
+        count = 0;
     }//End of parameterized Constructor
     public void DisplayStudentInfo()
     {
@@ -35,14 +26,25 @@ class Student
         Console.WriteLine("Father's Name: " + _fatherName);
         Console.WriteLine("Class: " + _class);
     }//End of student info display method
-    public string Name
+    public string ClassName
     {
-        get { return _name; }
-        set { _name = value; }
-    }
-    public int Id
+        get { return _class; }
+        set { _class = value; }
+    }//End  of Class property
+    public string[] Subjects
     {
-        get { return _id; }
-        set { _id = value; }
-    }
-}//End of class Student
+        get { return _sunjects[count]; }
+        set
+        {
+            if(count< _totalSubjects)
+            {              
+                _subjects[count] = value;
+                count++;
+            }
+            else
+            {
+                Console.WriteLine("Cannot add more subjects, limit reached.");
+            }
+        }
+
+    }//End of class Student
