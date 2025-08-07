@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("School Management System")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b993b4368734574d7752d02f6b37a89d10eb7e60")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f18d03d1c06c6475ae8a0f418514c5e61bbb7873")]
 [assembly: System.Reflection.AssemblyProductAttribute("School Management System")]
 [assembly: System.Reflection.AssemblyTitleAttribute("School Management System")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

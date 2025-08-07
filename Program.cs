@@ -1,191 +1,248 @@
 ﻿using System;
-using System.Globalization;
-using System.Runtime.CompilerServices;
-using System.Text.RegularExpressions;
-using System.Globalization;
-namespace System;
 class Program
 {
-    public static bool VerifyDate(string Date,out string newDate)
+    static int id, choice = 1, oMarks, tMarks;
+    static string name, email, password, fname, subjectName, className;
+    static float obtMarks;
+    //Instances Here 👇��
+    static Student student;
+    static Student[] students = new Student[100];
+    static Teacher teacher;
+    static Class clss = new Class();
+    static Class[] classes = new Class[45];
+    public static bool validateLogin(string userType)
     {
-        CultureInfo enUS = new CultureInfo("en-US");
-
-        if (Date == null)
-        {
-            Console.WriteLine("Date cannot be null.");
-            newDate = null;
-            return false;
+        Person person = null;
+        Console.WriteLine("Enter Your ID: ");
+        id = Int32.Parse(Console.ReadLine());
+        Console.WriteLine("Enter Your Class: ");
+        className = Console.ReadLine();
+        clss = findClass(className);
+        Console.WriteLine(clss == null ? "No Class Found" : "Class Found");
+        if (clss == null) return false;
+        switch(userType)
+        {            
+            case "Student":
+                person = clss.getStudent(id);
+                break;
+            case "Teacher":
+                person = clss.getTeacher(id);
+                break;
+            default:
+                Console.WriteLine("Invalid User Type");
+                return false;
         }
-        else if (!DateTime.TryParseExact(Date, "D",enUS,DateTimeStyles.None,out DateTime dateTime))
+        Console.WriteLine(student == null ? "No Student Found" : "Student Found");
+        if (student == null) return false;
+        do
         {
-            Console.WriteLine("Invalid date. Please enter a valid date.");
-            newDate = null;
-            return false;
-
-        }//End of else if
-        else
-        {
-            newDate = DateTime.ParseExact(Date, "D", enUS).ToString("MM/dd/yyyy", enUS);
-            Console.WriteLine("Valid date: {0}", newDate);
-            return true;
-            // You can add more logic here if needed, such as storing the date or performing further operations.
-        }
-
-    }//End of VerifyDate method
-
-    static void Main(String[] args)
+            Console.Write("Student {0} enter your password:", student.Name);
+            password = Console.ReadLine();
+            if (string.Equals(password, "000")) return false;
+            Console.WriteLine(string.Equals(student.Pass, password) ? "Login Successful" : "Wrong Credintials \n " +
+                " Enter password again or 000 to exit.");
+        } while (!(string.Equals(student.Pass, password)));
+        return true;
+    }//End of validateLogin
+    public static Class findClass( string cName)
     {
-        Program program = new Program();
-        Student student = new Student();
-        Student[] studentList = new Student[100];
-        string name, email, password = null, fatherName, className, dateOfBirth = null;
-        int id = 1000,count=0;
-        int choice = 0;
-        bool flag = true;
-        while (flag)
+        foreach (Class cls in classes)
         {
-            Console.WriteLine("1.Enter New Student Details");
-            Console.WriteLine("2.Display All Student Details Student Details");
-            Console.WriteLine("3.Search Student Details");
-            Console.WriteLine("4.Delete Student Record");
-            Console.WriteLine("5.Exit");
-            choice = int.Parse(Console.ReadLine());
-            switch (choice)
+             if (cls != null && string.Equals(cls.Name, cName))
+            {
+                
+                return cls;
+            }
+        }
+        return null;
+    }//End of findClas
+
+    public static void writeStudentData( Class clss)
+    {
+        string[] subjectNames = { "Physics", "Biology", "Chemistry", "Mutala-e-Quran", "Urdu", "English", "Mathematics", "Pak Study", "Islamiyat" };
+        Student student;
+        try
+        {
+            student = new Student(0313, "Muhammad Saad", "mehsudsaad313@gmail.com", "pakistan313", "Jahanzeb Mahsood", "Male", clss.Name, clss.Section);
+            clss.setStudent(student);
+            Console.WriteLine("RECORD ADDED");
+
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine("Error: " + e.Message);
+            return;
+        }
+            foreach (string s in subjectNames)
+        {
+            Subject sub = new Subject(s);
+            student.setSubject(sub);
+        }//End of foreach
+        
+    }//End of writeStudentData
+    public static void writeClassData(Class[] classes)
+    {
+
+        string[,] classData =
+        {
+            {"P.G","A","3" },
+            {"P.G","B","3" },
+            {"P.G","C","3" },
+            {"Nursery","A","3" },
+            {"Nursery","B","3" },
+            {"Nursery","C","3" },
+            {"Prep","A","4"},
+            {"Prep","A","4"},
+            {"Prep","A","4"},
+            {"1","A","6" },
+            {"1","B","6" },
+            {"1","C","6" },
+            {"2","A","6" },
+            {"2","B","6" },
+            {"2","C","6" },
+            {"3","A","6" },
+            {"3","B","6" },
+            {"3","C","6" },
+            {"4","A","6" },
+            {"4","B","6" },
+            {"4","C","6" },
+            {"5","A","6" },
+            {"5","B","6" },
+            {"5","C","6" },
+            {"6","A","6" },
+            {"6","B","6" },
+            {"6","C","6" },
+            {"7","A","6" },
+            {"7","B","6" },
+            {"7","C","6" },
+            {"8","A","8" },
+            {"8","B","8" },
+            {"8","C","8" },
+            {"9","A","8" },
+            {"9","B","8" },
+            {"9","C","8" },
+            {"10th","A","8" },
+            {"10th","B","8" },
+            {"10th","C","8" },
+            {"1st Yr","Pre-Med","6" },
+            {"1st Yr","Pre-ICS","6" },
+            {"1st Yr","Pre-Eng","6" },
+            {"2nd Yr","Pre-Med","6" },
+            {"2nd Yr","Pre-ICS","6" },
+            {"2nd Yr","Pre-Eng","6" }
+        };//End of string declaration
+        for (int i = 0; i < classes.Length; i++)
+        {
+            classes[i] = new Class(classData[i, 0], classData[i, 1], Int32.Parse(classData[i, 2]));
+
+        }//End of for loop
+    }// End of writeClassDadta
+    public static void displayClassData(Class[] classes)
+    {
+        foreach (Class cls in classes)
+        {
+            if (cls != null)
+            {
+                Console.WriteLine("Class Name: {0} Section: {1} Subjects: {2}", cls.Name, cls.Section, cls.SubCount);
+            }
+        }//End of foreach loop
+    }//End of displayClassData
+    public static void Main(String[] args)
+    {
+        //Variables Here 👇🏿
+       
+        writeClassData(classes);
+        writeStudentData(findClass( "10th"));
+        while(choice != 0)
+        {
+            Console.WriteLine("Please Select Your Designation");
+            Console.WriteLine("1. Student");
+            Console.WriteLine("2. Teacher");
+            Console.WriteLine("0. Exit");
+            switch(choice=Int32.Parse(Console.ReadLine()))
             {
                 case 1:
-                    Console.Write("Enter Student Name In CNIC:");
-                    name = Console.ReadLine();
-                    Console.Write("Enter Father Name:");
-                    fatherName = Console.ReadLine();
-                    Console.Write("Enter Student Email:");
-                    email = Console.ReadLine();
-                    do {
-                        if (password == null || !program.validPassword(password))
-                        { 
-                        Console.WriteLine("The Password Should Contain Special Characters and should be Alphanumeric");
-                        Console.Write("Enter Password:");
-                        password = Console.ReadLine();
-                        }//End of if
-                        if (dateOfBirth == null || !VerifyDate(dateOfBirth, out dateOfBirth))
+
+                    if (validateLogin("Student"))
+                    {
+
+                       
+                        while(choice !=0)
                         {
-                            Console.Write("Enter Date Of Birth(mm/dd/YYYY):");
-                            dateOfBirth = Console.ReadLine();
-                        }//End of if
-                        } while (!VerifyDate(dateOfBirth,out dateOfBirth) | !program.validPassword(password));
-                    Console.Write("Enter Class Name:");
-                    className = Console.ReadLine();
-                    student = new Student(name, email, password, id++, fatherName, className, dateOfBirth);
-                    studentList[++count] = student;
-
-                    break;
-                case 2:
-                    foreach(Student s in studentList)
-                    {
-                        s.DisplayStudentInfo();
-                    }//End of foreach
-                    break;
-                case 3:
-                    Console.Write("Enter Student ID to Search:");
-                    id=int.Parse(Console.ReadLine());
-
-                    if ((student = searchStudent(studentList, id)) != null)
-                    {
-                        student.DisplayStudentInfo();
-                    }
+                            Console.WriteLine("Please select the operation you want to perform.");
+                            Console.WriteLine("1. Check Attendence");
+                            Console.WriteLine("2. Check Marks");
+                            Console.WriteLine("3. See Upcoming Quizess");
+                            Console.WriteLine("0. Logout");
+                            switch(choice = Int32.Parse(Console.ReadLine()))
+                            {
+                                case 1:
+                                    Console.WriteLine("Atendece is not implemented yet.");
+                                    break;
+                                case 2:
+                                    Console.WriteLine("Marks are not implemented yet.");
+                                    break;
+                                case 3:
+                                    Console.WriteLine("Upcoming Quizess are not implemented yet.");
+                                    break;
+                                case 0:
+                                    Console.WriteLine("Logging out...");
+                                    break;
+                                default:
+                                    Console.WriteLine("Please Select a valid output");
+                                    break;
+                            }//End of switch
+                        }//End of while loop
+                        choice = 1; //Reset choice for next iteration
+                    }//End of if 
                     else
                     {
-                        Console.WriteLine("Student with ID {0} not found.", id);
-                    }
+                        Console.WriteLine("Login Failed");
+                    }//end of else
                         break;
-                case 4:
-                    Console.Write("Enter Student ID to Delete:");
-                    id = int.Parse(Console.ReadLine());
-                    int index;
-                    if ( (index= searchStudentIndex(studentList, id)) == -1)
+                case 2:
+                    if (validateLogin("Teacher"))
                     {
+                        while (choice != 0)
+                        {
+                            Console.WriteLine("1. Mark Attendence");
+                            Console.WriteLine("2. Upload Quiz");
+                            Console.WriteLine("3. Uplaod Marks");
+                            Console.WriteLine("4. View Students");
+                            try 
+                            {
+                                choice = Int32.Parse(Console.ReadLine());
+                                switch (choice)
+                                {
+                                    case 1:
+                                        Console.WriteLine("Attendence is not implemented yet.");
+                                        break;
+                                    case 2:
+                                        Console.WriteLine("Quiz Upload is not implemented yet.");
+                                        break;
+                                    case 3:
+                                        Console.WriteLine("Marks Upload is not implemented yet.");
+                                        break;
+                                    case 4:
+                                        Console.WriteLine("Students are not implemented yet.");
+                                        break;
+                                    case 0:
+                                        Console.WriteLine("Logging out...");
+                                        break;
+                                    default:
+                                        Console.WriteLine("Please Select a valid output");
+                                        break;
+                                }//End of switch
+
+                            }//End of try block
+                            catch(Exception e) { Console.WriteLine(e.ToString()); }
+                        }//End of while loop
+                    }//End of if statemnent
                         break;
-                    }
-                    for(int i = index; i < studentList.Length - 1; i++)
-                    {
-                        studentList[i] = studentList[i + 1];
-
-                    }
-                    studentList[count - 1] = null; // Clear the last element
-                    count--; // Decrease the count of students
-                    break;
-                case 5:
-                    Console.WriteLine("Thank you for using the Student Management System. Goodbye!");
-                    flag = false; // Exit the loop
-                    break;
-            }//End of switch    
-        }//End of while loop
-    }//End of main method
-
-
-
-
-
-
-    public bool validPassword(string password)
-    {
-        if (password == null || password.Length < 8)
-        {
-            Console.WriteLine("Password must be at least 8 characters long.");
-            return false;
-        }//End of if
-        else if (!Regex.IsMatch(password, @"[,;'[]?|\{}!@#$%^*()_-=+]"))
-        {
-            Console.WriteLine("Password must contain at least one special character.");
-            return false;
-        }//End of else if
-        else if (!Regex.IsMatch(password, @"[A-Z]"))
-        {
-            Console.WriteLine("Password must contain at least one uppercase letter.");
-            return false;
-        }//End of else if
-        else if (!Regex.IsMatch(password, @"[a-z]"))
-        {
-            Console.WriteLine("Password must contain at least one lowercase letter.");
-            return false;
-        }//End of else if
-        else if (!Regex.IsMatch(password, @"[0-9]"))
-        {
-            Console.WriteLine("Password must contain at least one digit.");
-            return false;
-        }//End of else if
-        else
-        {
-            Console.WriteLine("Valid Password");
-            return true; 
-        }//End of else
-        }//End of validPassword method
-
-
-        public static Student searchStudent(Student[] studentList, int id)
-        {
-            foreach (Student student in studentList)
-            {
-                if (student != null && student.Id == id)
-                {
-                    return student;
-                }//End of if
-            }//End of foreach
-            Console.WriteLine("Student with ID {0} not found.", id);
-            return null;
-    }//End of searchStudent method
-
-
-    public static int searchStudentIndex(Student[] studentList, int id)
-    {
-        for(int i=0;i<studentList.Length;i++)
-        {
-            if (studentList[i] != null && studentList[i].Id == id)
-                {
-                    Console.WriteLine("Student with ID {0} found at index {1}.", id, i);
-                    return i; // Return the index of the student
-                }//End of if
-        }//End of if
-        Console.WriteLine("Student with ID {0} not found.", id);
-        return -1;
-    }//End of searchStudentIndex
-}//End of class Program
+            }//End of switch
+        }//End of while
+        Console.WriteLine("Press Enter to exit.");
+        Console.ReadLine();
+        Console.WriteLine("Thank you for using the application!");
+    }//End of Main method
+}//End of Program class

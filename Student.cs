@@ -1,50 +1,59 @@
-using System;
+﻿using System;
 
-class Student : Person
+public class Student : Person
 {
+	private string? _class;
+	private string? _section;
+	private Subject[] _subjects;
+	private int _subCounter;
+	//public Student() : this(null, null) { }
 
-    private string _class;
-    private string[] _subjects;
-    private int _totalSubjects;
-    int count;
-
-    public Student() :
-        this(null, null)
-    { }//End of Constructor
-    public Student(string className, int? tSubjects)
-    {
-        this._class = className;
-        this._totalSubjects = tSubjects ?? 0;
-        this._subjects = new string[_totalSubjects];
-        count = 0;
-    }//End of parameterized Constructor
-    public void DisplayStudentInfo()
-    {
-        Console.WriteLine("Name: " + _name);
-        Console.WriteLine("Email: " + _email);
-        Console.WriteLine("ID: " + _id);
-        Console.WriteLine("Father's Name: " + _fatherName);
-        Console.WriteLine("Class: " + _class);
-    }//End of student info display method
-    public string ClassName
-    {
-        get { return _class; }
-        set { _class = value; }
-    }//End  of Class property
-    public string[] Subjects
-    {
-        get { return _sunjects[count]; }
-        set
-        {
-            if(count< _totalSubjects)
-            {              
-                _subjects[count] = value;
-                count++;
-            }
-            else
-            {
-                Console.WriteLine("Cannot add more subjects, limit reached.");
-            }
-        }
-
-    }//End of class Student
+	public Student(int? id, string? name, string? email, string? pass, string? fname, string? gender,string clas,string section): base(id, name, email, pass, fname, gender)
+	{
+		
+        this._class = clas;
+		this._section = section;
+		this._subjects = new Subject[8];
+		_subCounter = 0;
+	}
+	
+    public string? Class
+	{
+		get { return this._class; }
+		set { this._class = value; }
+    }
+	public string? Section
+	{
+		get { return this._section; }
+		set { this._section = value; }
+    }
+    public new void displayData()
+	{
+		base.displayData();
+		Console.WriteLine("Class: {0}", this._class);
+		Console.WriteLine("Section: {0}", this._section);
+    }
+	public void setSubject(Subject subject)
+	{
+		if(_subCounter< this._subjects.Length)
+		{
+			this._subjects[this._subCounter] = subject;
+			this._subCounter++;
+		}
+		else
+		{
+			Console.WriteLine("Maximum Number Of Subjects Selected");
+		}//End of Else
+	}//End of setSubject
+	public Subject getSubject(string name)
+	{
+		foreach(Subject s in this._subjects)
+		{
+			if(s != null && string.Equals(s.getName(),name))
+			{
+				return s;
+			}
+		}
+		return null;
+	}
+}//End of student class

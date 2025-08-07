@@ -6,15 +6,15 @@
   "compilationOptions": {},
   "targets": {
     ".NETCoreApp,Version=v8.0": {
-      "School Management System/1.0.0": {
+      "School Management SYstem/1.0.0": {
         "runtime": {
-          "School Management System.dll": {}
+          "School Management SYstem.dll": {}
         }
       }
     }
   },
   "libraries": {
-    "School Management System/1.0.0": {
+    "School Management SYstem/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

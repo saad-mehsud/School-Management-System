@@ -2,63 +2,63 @@
 
 public class Person
 {
-	protected int _id;
-	private string _name;
-	private string _email;
-	private string _phone;
-	private string _fatherName;
-	private string _gender;
-	private string _birthday;
-	private string _password;
-	public Perosn(): this(null, null,null,null,null,null,null,null)
-	public Person(int? id, string name, string email,string password, string phone, string fname, string gender, string birthday)
+	protected int? _id;
+	protected string? _name;
+	protected string? _email;
+	protected string? _pass;
+	protected string? _fatherName;
+	protected string? _gender;
+	public Person() : this(null, null, null, null, null, null)
+	{ }//End of constructor
+	public Person(int? id,string? name,string? email,string? pass,string? fname,string? gender)
 	{
-		this._id = id ?? 0;
+		this._id = id;
 		this._name = name;
 		this._email = email;
-		this._password = password;
-		this._phone = phone;
+		this._pass = pass;
 		this._fatherName = fname;
 		this._gender = gender;
-		this._birthday = birthday;
-	}
 
-	public int Id {
-		get { return _id; }//id will remain readonly because it can only be set once and in the constructor
-    }//End of Id property
-	public string Name
+	}//End of parameterized constructor
+	public void displayData()
 	{
-		get { return _name; }
-		set { _name = value; }//Can only be changed once and by admin permission only
-    }//End of Name property
-
-	public string Email
-	{
-		get { return _emaol; }//Email will remain readonly because the user can only use one email
-    }//End of Email property
-
-	public string Phone
-	{
-		get { return _phone; }
-		set { _phone = value; }
-	}//End of Phone property
-
-	public string FatherName
-	{
-		get { retrun _fatherName; }
-		set { _fatherName = value; }
-	}//End of FatherName property
-
-	public string Password
-	{ 	get { return _password; }
-		set { _password = value; }
-    }//End of Password property
-	public string Gender
-	{ 
-		get { return _gender; }//Gender cannot be changed once set🤪🤪🤪, so it is readonly
-    }//End of gender property
-	public string Birthday
-	{
-		get { return _birthday; }//Birthday cannot be changed once set, so it is readonly
+		Console.WriteLine("Id:{0}", this._id);
+        Console.WriteLine("Name:{0}", this._name);
+        Console.WriteLine("F.Name:{0}", this._fatherName);
+        Console.WriteLine("Email:{0}", this._email);
+        Console.WriteLine("Password:{0}", this._pass);
+        Console.WriteLine("Gender:{0}", this._gender);
     }
-}//End of Person class
+
+	public int? Id
+	{
+		get { return this._id; }
+		set { this._id = value; }
+	}//End of id property
+	public string? Name
+	{
+		get { return this._name; }
+		set { this._name = value; }
+    }//End of name property
+	public string? Email
+	{
+		get { return this._email; }
+		set { this._email = value; }
+    }//End of email property
+	public string? Pass
+	{
+		get { return this._pass; }
+		set { this._pass = value; }
+    }//End of pass property
+	public string? fName
+	{ 
+		get { return this._fatherName; }
+		set { this._fatherName = value; }
+    }//End of father name property
+	public string? Gender
+	{
+		get { return this._gender; }
+	
+	}//You are in Pakistan and here there are only two genders
+
+}//End of classe person
