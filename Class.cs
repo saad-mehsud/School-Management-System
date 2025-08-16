@@ -6,15 +6,13 @@ public class Class
 	Teacher[] _teachers;
 	string[] _subjects;
 	string _name;
-	string _section;
 	int _sCounter, _tCounter, _subCounter;
-	public Class() : this(" "," ",0)
+	public Class() : this(" ",0)
 		{
 		}
-	public Class(string name, string section, int numberOfSubjects)
+	public Class(string name, int numberOfSubjects)
 	{
 		this._name = name;
-		this._section = section;
 		this._sCounter = 0;
 		this._tCounter = 0;
 		this._subjects = new string[numberOfSubjects];
@@ -25,10 +23,10 @@ public class Class
 
 	//Properties
 	public string Name { get { return _name; } }
-	public string Section { get { return _section; } }
 	public int SCount { get { return _sCounter; } }
 	public int TCount { get { return _tCounter; } }
 	public int SubCount { get { return _subCounter; } }
+	public Student[] Students { get { return _students; } }
 	
 	public Student getStudent(int id)
 	{

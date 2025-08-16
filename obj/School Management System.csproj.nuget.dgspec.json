@@ -1,15 +1,15 @@
 {
   "format": 1,
   "restore": {
-    "D:\\C#\\School Management System\\School Management SYstem.csproj": {}
+    "D:\\C#\\School Management System\\School Management System.csproj": {}
   },
   "projects": {
-    "D:\\C#\\School Management System\\School Management SYstem.csproj": {
+    "D:\\C#\\School Management System\\School Management System.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\C#\\School Management System\\School Management SYstem.csproj",
-        "projectName": "School Management SYstem",
-        "projectPath": "D:\\C#\\School Management System\\School Management SYstem.csproj",
+        "projectUniqueName": "D:\\C#\\School Management System\\School Management System.csproj",
+        "projectName": "School Management System",
+        "projectPath": "D:\\C#\\School Management System\\School Management System.csproj",
         "packagesPath": "C:\\Users\\mehsu\\.nuget\\packages\\",
         "outputPath": "D:\\C#\\School Management System\\obj\\",
         "projectStyle": "PackageReference",

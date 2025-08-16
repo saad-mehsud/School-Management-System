@@ -1,34 +1,44 @@
 ﻿using System;
+using System.Collections.Generic;
 
 public class Teacher : Person
 {
-    string[] _subjects;
     string[] _classes;
-    int _sCount;
+    string[] _subjects;
+    Dictionary<string, string> classSubjectDictionary;
     int _cCount;
 
 
     public Teacher(int? id, string? name, string? email, string? pass, string? fname, string? gender) : base(id, name, email, pass, fname, gender)
     {
-        _subjects = new string[4];
-        _classes = new string[4];
-        _sCount = 3;
-        _cCount = 3;
+        classSubjectDictionary = new Dictionary<string, string>() ;
+        _cCount = 0;
+        _subjects=new string[4] ;
+        _classes=new string[4] ;
 
-    }//End of parameterized constructo
-    public void setClass(string className)
+    }//End of parameterized constructor
+    public string[] Classes {  get { return _classes; } }
+    public void setClassSubject(string className,string subjectName)
     {
-        if (_cCount < 4)
+        if (_cCount < 4 && _cCount>=0)
         {
+            Console.WriteLine("Condition True");
+            classSubjectDictionary.Add(className, subjectName);
             _classes[_cCount] = className;
-            _cCount--;
+            _subjects[_cCount] = subjectName;
+            _cCount++;
         }
         else
         {
-            Console.WriteLine("You have already added 4 classes.");
+
+            Console.WriteLine("{0}, you are already teaching to the maximum number of classes.", base.Name);
+            foreach(KeyValuePair<string,string> csPair in classSubjectDictionary)
+            {
+                Console.WriteLine("You are teaching {0} to {1}",csPair.Value, csPair.Key);
+            }
         }
     }
-
+   
     public string  getClass(int i)
     {
         if (i < 0 || i>3)
@@ -41,44 +51,17 @@ public class Teacher : Person
             return _classes[i];
         }
     }
-    public void setSubject(string subjectName)
+    public string getSubject(string key)
     {
-        if (_sCount < 4)
-        {
-            _subjects[_sCount] = subjectName;
-            _sCount--;
-        }
-        else
-        {
-            Console.WriteLine("You have already added 4 subjects.");
-        }
-    }
-    public string getSubject(int i)
-    {
-        if (i < 0 || i > 3)
-        {
-            Console.WriteLine("Not In Range.");
-            return " ";
-        }
-        else
-        {
-            return _subjects[i];
-        }
+        return classSubjectDictionary[key];
     }
     public new void displayData()
     {
         base.displayData();
-        Console.WriteLine("Following are the subjects {0} {1} teaches ",(base.Gender == "Male" ? "Mr." : "Mrs."), base.Name);
-        for (int i = 3; i > _sCount; i--) 
+        Console.WriteLine(" {0} {1}, you are teaching ",(base.Gender == "Male" ? "Mr." : "Mrs."), base.Name);
+       foreach(KeyValuePair<string,string> scData in classSubjectDictionary)
         {
-            Console.WriteLine("{0}.{1}",(4-i),_subjects[i]);
-        }
-
-        Console.WriteLine("Following are the classes "+(base.Gender == "Male" ? "Mr." : "Mrs.")+ _name+ " teaches \\/");
-        
-        for (int i = 3; i > _cCount; i--)
-        {
-            Console.WriteLine("{0}.{1}",(4-i) , _classes[i]);
-        }
+            Console.WriteLine("{0} to {1} ", scData.Key, scData.Value);
+        }//End of foreach
     }
 }//End of class Teacher

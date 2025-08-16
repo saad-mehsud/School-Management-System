@@ -3,16 +3,14 @@
 public class Student : Person
 {
 	private string? _class;
-	private string? _section;
 	private Subject[] _subjects;
 	private int _subCounter;
 	//public Student() : this(null, null) { }
 
-	public Student(int? id, string? name, string? email, string? pass, string? fname, string? gender,string clas,string section): base(id, name, email, pass, fname, gender)
+	public Student(int? id, string? name, string? email, string? pass, string? fname, string? gender,string clas): base(id, name, email, pass, fname, gender)
 	{
 		
         this._class = clas;
-		this._section = section;
 		this._subjects = new Subject[8];
 		_subCounter = 0;
 	}
@@ -22,16 +20,11 @@ public class Student : Person
 		get { return this._class; }
 		set { this._class = value; }
     }
-	public string? Section
-	{
-		get { return this._section; }
-		set { this._section = value; }
-    }
+
     public new void displayData()
 	{
 		base.displayData();
 		Console.WriteLine("Class: {0}", this._class);
-		Console.WriteLine("Section: {0}", this._section);
     }
 	public void setSubject(Subject subject)
 	{

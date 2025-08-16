@@ -19,12 +19,12 @@
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Person.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\C#\\School Management System\\Teacher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Teacher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\C#\\School Management System\\Subject.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Subject.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\C#\\School Management System\\Teacher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Teacher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -44,33 +44,36 @@
               "RelativeDocumentMoniker": "Class.cs",
               "ToolTip": "D:\\C#\\School Management System\\Class.cs",
               "RelativeToolTip": "Class.cs",
-              "ViewState": "AgIAABgAAAAAAAAAAAAAAAoAAAAPAAAAAAAAAA==",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAABwAAAA4AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-05T20:08:29.749Z"
+              "WhenOpened": "2025-08-05T20:08:29.749Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 4,
               "Title": "Subject.cs",
               "DocumentMoniker": "D:\\C#\\School Management System\\Subject.cs",
               "RelativeDocumentMoniker": "Subject.cs",
               "ToolTip": "D:\\C#\\School Management System\\Subject.cs",
               "RelativeToolTip": "Subject.cs",
-              "ViewState": "AgIAAAcAAAAAAAAAAAAQwDcAAAAXAAAAAAAAAA==",
+              "ViewState": "AgIAABgAAAAAZ2ZmZmYkwCMAAAAcAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-02T07:21:50.773Z"
+              "WhenOpened": "2025-08-02T07:21:50.773Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "Teacher.cs",
               "DocumentMoniker": "D:\\C#\\School Management System\\Teacher.cs",
               "RelativeDocumentMoniker": "Teacher.cs",
               "ToolTip": "D:\\C#\\School Management System\\Teacher.cs",
               "RelativeToolTip": "Teacher.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAE0AAAAIAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-01T16:54:09.019Z"
+              "WhenOpened": "2025-08-01T16:54:09.019Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -80,9 +83,10 @@
               "RelativeDocumentMoniker": "Person.cs",
               "ToolTip": "D:\\C#\\School Management System\\Person.cs",
               "RelativeToolTip": "Person.cs",
-              "ViewState": "AgIAAAUAAABAMzMzMzMbwAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAABMAAACAMzMzMzMrwBMAAAAYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-01T10:04:11.574Z"
+              "WhenOpened": "2025-08-01T10:04:11.574Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -92,9 +96,10 @@
               "RelativeDocumentMoniker": "Student.cs",
               "ToolTip": "D:\\C#\\School Management System\\Student.cs",
               "RelativeToolTip": "Student.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAEAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACYAAAAQAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-01T10:04:11.406Z"
+              "WhenOpened": "2025-08-01T10:04:11.406Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -104,7 +109,7 @@
               "RelativeDocumentMoniker": "Program.cs",
               "ToolTip": "D:\\C#\\School Management System\\Program.cs",
               "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAMYAAAAXAAAAAAAAAA==",
+              "ViewState": "AgIAAEoAAAAAAAAAAAAAwFoAAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-07-30T09:39:05.771Z",
               "EditorCaption": ""

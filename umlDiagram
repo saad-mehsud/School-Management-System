@@ -1,0 +1,21 @@
+digraph SchoolManagementSystem {
+	rankdir=TB size=8
+	User [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0'><TR><TD BGCOLOR='lightblue'><B>User</B></TD></TR><TR><TD ALIGN='LEFT'>- Name</TD></TR><TR><TD ALIGN='LEFT'>- Email</TD></TR><TR><TD ALIGN='LEFT'>- Password</TD></TR><TR><TD BGCOLOR='lightgrey'></TD></TR><TR><TD ALIGN='LEFT'>Login()</TD></TR></TABLE>> shape=plaintext]
+	Student [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0'><TR><TD BGCOLOR='lightblue'><B>Student</B></TD></TR><TR><TD ALIGN='LEFT'>- StudentID</TD></TR><TR><TD ALIGN='LEFT'>- Class: SchoolClass</TD></TR><TR><TD BGCOLOR='lightgrey'></TD></TR><TR><TD ALIGN='LEFT'>ViewSubjects()</TD></TR><TR><TD ALIGN='LEFT'>ViewMarks()</TD></TR><TR><TD ALIGN='LEFT'>ViewAttendance()</TD></TR><TR><TD ALIGN='LEFT'>ViewQuizzesAndAssignments()</TD></TR></TABLE>> shape=plaintext]
+	Teacher [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0'><TR><TD BGCOLOR='lightblue'><B>Teacher</B></TD></TR><TR><TD ALIGN='LEFT'>- TeacherID</TD></TR><TR><TD ALIGN='LEFT'>- AssignedSubjects[3]</TD></TR><TR><TD BGCOLOR='lightgrey'></TD></TR><TR><TD ALIGN='LEFT'>MarkAttendance()</TD></TR><TR><TD ALIGN='LEFT'>EnterMarks()</TD></TR><TR><TD ALIGN='LEFT'>UploadQuizOrAssignment()</TD></TR><TR><TD ALIGN='LEFT'>ViewStudentList()</TD></TR></TABLE>> shape=plaintext]
+	SchoolClass [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0'><TR><TD BGCOLOR='lightblue'><B>SchoolClass</B></TD></TR><TR><TD ALIGN='LEFT'>- ClassID</TD></TR><TR><TD ALIGN='LEFT'>- ClassName</TD></TR><TR><TD ALIGN='LEFT'>- Students[ ]</TD></TR><TR><TD ALIGN='LEFT'>- Subjects[8]</TD></TR></TABLE>> shape=plaintext]
+	Subject [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0'><TR><TD BGCOLOR='lightblue'><B>Subject</B></TD></TR><TR><TD ALIGN='LEFT'>- SubjectID</TD></TR><TR><TD ALIGN='LEFT'>- SubjectName</TD></TR><TR><TD ALIGN='LEFT'>- Teacher:Teacher</TD></TR><TR><TD ALIGN='LEFT'>- Quizzes[ ]</TD></TR><TR><TD ALIGN='LEFT'>- Assignments[ ]</TD></TR><TR><TD ALIGN='LEFT'>- AttendanceRecords[ ]</TD></TR><TR><TD ALIGN='LEFT'>- MarksRecords[ ]</TD></TR></TABLE>> shape=plaintext]
+	AttendanceRecord [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0'><TR><TD BGCOLOR='lightblue'><B>AttendanceRecord</B></TD></TR><TR><TD ALIGN='LEFT'>- Date</TD></TR><TR><TD ALIGN='LEFT'>- StudentID</TD></TR><TR><TD ALIGN='LEFT'>- Status</TD></TR></TABLE>> shape=plaintext]
+	MarksRecord [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0'><TR><TD BGCOLOR='lightblue'><B>MarksRecord</B></TD></TR><TR><TD ALIGN='LEFT'>- StudentID</TD></TR><TR><TD ALIGN='LEFT'>- QuizMarks</TD></TR><TR><TD ALIGN='LEFT'>- AssignmentMarks</TD></TR><TR><TD ALIGN='LEFT'>- ExamMarks</TD></TR><TR><TD ALIGN='LEFT'>- TotalMarks</TD></TR></TABLE>> shape=plaintext]
+	Quiz [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0'><TR><TD BGCOLOR='lightblue'><B>Quiz</B></TD></TR><TR><TD ALIGN='LEFT'>- Title</TD></TR><TR><TD ALIGN='LEFT'>- Description</TD></TR><TR><TD ALIGN='LEFT'>- UploadDate</TD></TR><TR><TD ALIGN='LEFT'>- DueDate</TD></TR></TABLE>> shape=plaintext]
+	Assignment [label=<<TABLE BORDER='1' CELLBORDER='0' CELLSPACING='0'><TR><TD BGCOLOR='lightblue'><B>Assignment</B></TD></TR><TR><TD ALIGN='LEFT'>- Title</TD></TR><TR><TD ALIGN='LEFT'>- Description</TD></TR><TR><TD ALIGN='LEFT'>- UploadDate</TD></TR><TR><TD ALIGN='LEFT'>- DueDate</TD></TR></TABLE>> shape=plaintext]
+	User -> Student [arrowhead=onormal]
+	User -> Teacher [arrowhead=onormal]
+	SchoolClass -> Student [label="contains *" arrowhead=crow]
+	SchoolClass -> Subject [label="contains 8" arrowhead=crow]
+	Subject -> Teacher [label="assigned to 1" arrowhead=vee]
+	Subject -> AttendanceRecord [arrowhead=crow]
+	Subject -> MarksRecord [arrowhead=crow]
+	Subject -> Quiz [arrowhead=crow]
+	Subject -> Assignment [arrowhead=crow]
+}
